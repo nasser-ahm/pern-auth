@@ -1,12 +1,27 @@
 import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import authroute from './routes/auth.js';
+
+dotenv.config();
+
+const port = process.env.PORT;
 
 const app = express();
+app.use(cors({
+  origin: process.env.CLIENT_URL,
+  credentials: true,
+}));
+app.use(express.json());
+app.use(cookieParser());
 
 
-app.get('/', (req, res) => {
-    res.send('hello from server');
-});
 
-app.listen(5000, ()=> {
+app.use("/api/auth", authroute);
+
+
+
+app.listen(port, ()=> {
     console.log('server is runing on port 5000');
-})
+});
