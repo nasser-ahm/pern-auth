@@ -23,5 +23,5 @@ app.use("/api/auth", authroute);
 
 
 app.listen(port, ()=> {
-    console.log('server is runing on port 5000');
+    console.log(`server is runing on port ${port}`);
 });
