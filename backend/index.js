@@ -9,7 +9,10 @@ dotenv.config();
 const port = process.env.PORT;
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin:"https://pern-auth-uoe1.onrender.com",
+    credentials: true
+}));
 app.use(express.json());
 app.use(cookieParser());
 
