@@ -1,11 +1,12 @@
 import {Routes, Route} from 'react-router-dom';
-import Home from '../pages/Home';
-import Login from '../pages/Login';
-import Register from '../pages/Register';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import { useEffect, useState } from 'react';
-import Navbar from '../components/Navbar';
+import Navbar from './components/Navbar';
 import axios from 'axios';
 import { Navigate } from 'react-router-dom';
+import { API_URL } from './api';
 
 
 axios.defaults.withCredentials = true;
@@ -17,7 +18,7 @@ function App() {
 useEffect(() => {
   const fetchUser = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/auth/me');
+      const res = await axios.get(`${API_URL}/api/auth/me`);
       
       setUser(res.data);
     } catch (err) {

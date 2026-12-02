@@ -1,10 +1,10 @@
 import axios from "axios"
 import { Link } from "react-router-dom"
-
+import { API_URL } from "../api";
 function Navbar({user, setUser}) {
 
     const logout = async () => {
-        await axios.post('http://localhost:5000/api/auth/logout');
+        await axios.post(`${API_URL}/api/auth/logout`);
         setUser(null)
     };
 
